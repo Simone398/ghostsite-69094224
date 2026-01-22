@@ -5,7 +5,7 @@ export class MotionService {
   private readonly prefersReducedMotion = signal(false);
 
   constructor() {
-    if (typeof window !== 'undefined' && 'matchMedia' in window) {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.prefersReducedMotion.set(mediaQuery.matches);
       const update = (event: MediaQueryListEvent) => {
