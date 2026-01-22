@@ -1,0 +1,69 @@
+<header class="site-header" [class.is-sticky]="isSticky()">
+  <div class="container site-header__content">
+    <a class="site-header__logo" routerLink="/" aria-label="Vai alla Home">
+      <span class="site-header__logo-title">{{ siteInfo.studioName }}</span>
+      <span class="site-header__logo-subtitle">{{ siteInfo.tagline }}</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Navigazione principale">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      >
+        {{ item.label }}
+      </a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--ghost" [href]="siteInfo.phoneLink">Chiama ora</a>
+      <button
+        class="site-header__menu-button"
+        type="button"
+        aria-label="Apri menu di navigazione"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="mobile-menu"
+        (click)="toggleMenu()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-overlay" [class.is-open]="isMenuOpen()" (click)="toggleMenu()"></div>
+
+  <nav
+    id="mobile-menu"
+    class="mobile-nav"
+    aria-label="Navigazione mobile"
+    [attr.aria-hidden]="!isMenuOpen()"
+    [@slideInOut]="isMenuOpen() ? 'open' : 'closed'"
+  >
+    <div class="mobile-nav__header">
+      <span>{{ siteInfo.studioName }}</span>
+      <button
+        type="button"
+        class="mobile-nav__close"
+        (click)="toggleMenu()"
+        aria-label="Chiudi menu"
+      >
+        ×
+      </button>
+    </div>
+    <a
+      *ngFor="let item of navItems"
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+    >
+      {{ item.label }}
+    </a>
+    <div class="mobile-nav__cta">
+      <a class="btn btn--primary" [href]="siteInfo.phoneLink">Chiama ora</a>
+      <a class="btn btn--ghost" [href]="'mailto:' + siteInfo.email">Scrivi un'email</a>
+    </div>
+  </nav>
+</header>

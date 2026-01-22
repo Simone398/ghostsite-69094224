@@ -1,0 +1,20 @@
+$font-body:
+  'Inter',
+  'Segoe UI',
+  system-ui,
+  -apple-system,
+  sans-serif;
+
+:root {
+  --color-primary: #1f4e79;
+  --color-secondary: #c89a5b;
+  --color-background: #f5f7fa;
+  --color-surface: #eef2f7;
+  --color-text: #1f2933;
+  --color-text-muted: #52616b;
+  --color-border: #d9e0e6;
+  --shadow-sm: 0 8px 20px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 18px 50px rgba(15, 23, 42, 0.16);
+  --container-width: 1200px;
+}

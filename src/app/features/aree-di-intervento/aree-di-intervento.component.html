@@ -1,0 +1,64 @@
+<section class="page-hero">
+  <div class="container">
+    <p class="page-hero__eyebrow">Diritto di famiglia</p>
+    <h1>Aree di intervento</h1>
+    <p class="page-hero__subtitle">
+      Lo studio è focalizzato esclusivamente sul diritto di famiglia per offrire risposte chiare e
+      specialistiche a chi affronta separazioni, divorzi e questioni legate ai figli.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      title="Servizio principale"
+      subtitle="La separazione è spesso il primo passo per tutelare le persone coinvolte: analizziamo insieme il percorso migliore."
+    ></app-section-header>
+    <article class="service-highlight">
+      <div>
+        <h2>{{ primaryService.title }}</h2>
+        <p>{{ primaryService.description }}</p>
+        <ul>
+          <li *ngFor="let bullet of primaryService.bullets">• {{ bullet }}</li>
+        </ul>
+      </div>
+      <div class="service-highlight__image">
+        <img src="/images/consultation-placeholder.svg" alt="Colloquio legale" loading="lazy" />
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-header
+      title="Altre aree di intervento"
+      subtitle="Ogni situazione richiede attenzione specifica e soluzioni personalizzate."
+    ></app-section-header>
+    <div class="grid services-grid">
+      <article class="card" *ngFor="let service of secondaryServices">
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <ul>
+          <li *ngFor="let bullet of service.bullets">• {{ bullet }}</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta">
+    <div>
+      <h2>Hai bisogno di assistenza in una di queste aree?</h2>
+      <p>Parliamo della tua situazione con un primo confronto riservato.</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn btn--primary" [href]="siteInfo.phoneLink">Chiama ora</a>
+      <a class="btn btn--secondary" [href]="'mailto:' + siteInfo.email">Scrivi un’email</a>
+      <a class="btn btn--ghost" [href]="siteInfo.whatsappLink">WhatsApp</a>
+      <a class="btn btn--ghost" routerLink="/contatti">Modulo di contatto</a>
+    </div>
+  </div>
+</section>

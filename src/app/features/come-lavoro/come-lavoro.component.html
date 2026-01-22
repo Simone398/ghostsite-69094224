@@ -1,0 +1,66 @@
+<section class="page-hero">
+  <div class="container">
+    <p class="page-hero__eyebrow">Metodo di lavoro</p>
+    <h1>Un percorso chiaro e trasparente</h1>
+    <p class="page-hero__subtitle">
+      Un metodo strutturato riduce l’incertezza e aiuta a prendere decisioni consapevoli, con
+      aggiornamenti costanti.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      title="Le fasi principali"
+      subtitle="Ogni passaggio è pensato per tutelare persone e relazioni familiari."
+    ></app-section-header>
+    <ol class="steps">
+      <li class="steps__item" *ngFor="let step of steps">
+        <div class="steps__icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.2 16.2 5.5 12.5l1.4-1.4 2.3 2.3 6.4-6.4 1.4 1.4-7.8 7.8z" />
+          </svg>
+        </div>
+        <div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container mode">
+    <div>
+      <app-section-header
+        title="Modalità di lavoro e consulenza"
+        subtitle="Consulenze in presenza a {{
+          siteInfo.city
+        }} oppure da remoto, via telefono o videochiamata."
+      ></app-section-header>
+      <p>
+        La prima consulenza serve a comprendere la situazione e definire il miglior percorso.
+        Possiamo incontrarci in studio, oppure fissare una call online per chi vive fuori sede.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Chiarezza dei costi</h3>
+      <p>
+        I compensi vengono determinati in base alla complessità della pratica e concordati in modo
+        trasparente. Riceverai un preventivo personalizzato prima di iniziare.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta">
+    <div>
+      <h2>Vuoi iniziare con un primo confronto?</h2>
+      <p>Una consulenza può aiutarti a chiarire dubbi e priorità.</p>
+    </div>
+    <a class="btn btn--primary" routerLink="/contatti">Richiedi un contatto</a>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+.site-footer {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 3rem 0 1.5rem;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.9;
+  }
+
+  a:hover,
+  a:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  h3,
+  h4 {
+    margin-top: 0;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  &__brand p,
+  &__legal p {
+    margin: 0.3rem 0;
+    opacity: 0.85;
+  }
+
+  &__contacts,
+  &__links,
+  &__legal {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &__bottom {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

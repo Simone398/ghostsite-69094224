@@ -1,0 +1,14 @@
+.not-found {
+  padding: 6rem 0;
+  text-align: center;
+
+  h1 {
+    color: var(--color-primary);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  p {
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+  }
+}

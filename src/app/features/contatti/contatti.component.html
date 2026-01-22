@@ -1,0 +1,168 @@
+<section class="page-hero">
+  <div class="container">
+    <p class="page-hero__eyebrow">Contatti</p>
+    <h1>Parla direttamente con l’avvocato</h1>
+    <p class="page-hero__subtitle">
+      Scrivici o chiamaci per un primo confronto riservato. Rispondiamo rapidamente con indicazioni
+      chiare sui prossimi passi.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <app-section-header
+        title="Canali di contatto"
+        subtitle="Scegli il canale più comodo per te. Tutte le comunicazioni sono riservate."
+      ></app-section-header>
+      <div class="grid contact-cards">
+        <app-contact-card
+          title="Telefono"
+          [value]="siteInfo.phoneDisplay"
+          [link]="siteInfo.phoneLink"
+          icon="phone"
+        ></app-contact-card>
+        <app-contact-card
+          title="Email"
+          [value]="siteInfo.email"
+          [link]="'mailto:' + siteInfo.email"
+          icon="email"
+        ></app-contact-card>
+        <app-contact-card
+          title="WhatsApp"
+          [value]="siteInfo.phoneDisplay"
+          [link]="siteInfo.whatsappLink"
+          icon="whatsapp"
+        ></app-contact-card>
+      </div>
+
+      <div class="info-box">
+        <h3>Studio</h3>
+        <p>{{ siteInfo.address }}</p>
+        <p>Ricevimento su appuntamento.</p>
+        <p>Orari: Lun-Ven 9:00-19:00 (placeholder).</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <app-section-header
+        title="Richiedi un contatto"
+        subtitle="Compila il modulo, risponderemo entro 24 ore lavorative."
+      ></app-section-header>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label>
+          Nome e cognome *
+          <input type="text" formControlName="fullName" placeholder="Es. Maria Rossi" required />
+          <span class="error" *ngIf="isInvalid('fullName')">
+            Inserisci nome e cognome (minimo 3 caratteri).
+          </span>
+        </label>
+
+        <label>
+          Email *
+          <input type="email" formControlName="email" placeholder="nome@email.it" required />
+          <span class="error" *ngIf="isInvalid('email')">Inserisci un indirizzo email valido.</span>
+        </label>
+
+        <label>
+          Telefono (facoltativo)
+          <input type="tel" formControlName="phone" placeholder="+39 333 1234567" />
+          <span class="error" *ngIf="isInvalid('phone')">
+            Inserisci un numero di telefono valido.
+          </span>
+        </label>
+
+        <label>
+          Oggetto *
+          <select formControlName="subject" required>
+            <option value="">Seleziona un motivo</option>
+            <option *ngFor="let item of subjects" [value]="item">{{ item }}</option>
+          </select>
+          <span class="error" *ngIf="isInvalid('subject')">Seleziona un oggetto.</span>
+        </label>
+
+        <label>
+          Messaggio *
+          <textarea
+            formControlName="message"
+            rows="5"
+            placeholder="Descrivi brevemente la tua situazione"
+            required
+          ></textarea>
+          <span class="error" *ngIf="isInvalid('message')">
+            Inserisci un messaggio di almeno 30 caratteri.
+          </span>
+        </label>
+
+        <div class="honeypot" aria-hidden="true">
+          <label>
+            Lascia vuoto questo campo
+            <input type="text" formControlName="honeyPot" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" formControlName="privacy" required />
+          <span>
+            Ho letto e accetto la Privacy Policy (placeholder) e autorizzo il trattamento dei dati.
+          </span>
+        </label>
+        <span class="error" *ngIf="isInvalid('privacy')">
+          È necessario accettare la privacy per proseguire.
+        </span>
+
+        <button
+          class="btn btn--primary"
+          type="submit"
+          [disabled]="form.invalid || status() === 'loading'"
+        >
+          Invia richiesta
+        </button>
+      </form>
+
+      <div #responseRef class="form-response" aria-live="polite">
+        <app-loading-spinner
+          *ngIf="status() === 'loading'"
+          label="Invio in corso..."
+        ></app-loading-spinner>
+        <div class="success" *ngIf="status() === 'success'">
+          <strong>Messaggio inviato!</strong>
+          <p>Riceverai una risposta entro 24 ore lavorative.</p>
+        </div>
+        <div class="error-box" *ngIf="status() === 'error'">
+          <strong>Invio non riuscito.</strong>
+          <p>{{ errorMessage() }}</p>
+          <button class="btn btn--ghost" type="button" (click)="submit()">Riprova</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container map">
+    <app-section-header
+      title="Dove siamo"
+      subtitle="Mappa indicativa (placeholder senza chiave API)."
+    ></app-section-header>
+    <div class="map__placeholder" role="img" aria-label="Mappa dello studio legale">
+      <p>Spazio riservato alla mappa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta">
+    <div>
+      <h2>Preferisci un contatto diretto?</h2>
+      <p>Chiama o scrivi su WhatsApp per un riscontro rapido.</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn btn--primary" [href]="siteInfo.phoneLink">Chiama ora</a>
+      <a class="btn btn--secondary" [href]="siteInfo.whatsappLink">Scrivi su WhatsApp</a>
+      <a class="btn btn--ghost" [href]="'mailto:' + siteInfo.email">Invia email</a>
+    </div>
+  </div>
+</section>

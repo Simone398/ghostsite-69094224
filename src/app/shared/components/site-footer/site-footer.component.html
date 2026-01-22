@@ -1,0 +1,33 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <h3>{{ siteInfo.studioName }}</h3>
+      <p>{{ siteInfo.tagline }}</p>
+      <p>{{ siteInfo.address }}</p>
+      <p>{{ siteInfo.vat }}</p>
+    </div>
+
+    <div class="site-footer__contacts">
+      <h4>Contatti</h4>
+      <a [href]="siteInfo.phoneLink">{{ siteInfo.phoneDisplay }}</a>
+      <a [href]="'mailto:' + siteInfo.email">{{ siteInfo.email }}</a>
+      <a [href]="siteInfo.whatsappLink">WhatsApp {{ siteInfo.phoneDisplay }}</a>
+    </div>
+
+    <div class="site-footer__links">
+      <h4>Link rapidi</h4>
+      <a *ngFor="let link of links" [routerLink]="link.path">{{ link.label }}</a>
+    </div>
+
+    <div class="site-footer__legal">
+      <h4>Note legali</h4>
+      <a routerLink="/privacy-policy">Privacy Policy</a>
+      <a routerLink="/cookie-policy">Cookie Policy</a>
+      <p>Sito in lingua italiana, rivolto al pubblico italiano.</p>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <p>© {{ year }} {{ siteInfo.studioName }}. Tutti i diritti riservati.</p>
+  </div>
+</footer>
