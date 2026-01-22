@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.studiolegalebianchi.it/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.studiolegalebianchi.it/avvocato-studio</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.studiolegalebianchi.it/aree-di-intervento</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.studiolegalebianchi.it/come-lavoro</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.studiolegalebianchi.it/faq</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.studiolegalebianchi.it/contatti</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.studiolegalebianchi.it/privacy-policy</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.studiolegalebianchi.it/cookie-policy</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+</urlset>

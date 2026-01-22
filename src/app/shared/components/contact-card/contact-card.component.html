@@ -1,0 +1,34 @@
+<div class="contact-card">
+  <div class="contact-card__icon" *ngIf="icon" [ngSwitch]="icon">
+    <svg *ngSwitchCase="'phone'" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M6.6 2.5c.5 0 1 .3 1.2.8l1.4 3.2c.2.5.1 1-.3 1.4L7.3 9.5c1.3 2.6 3.4 4.7 6 6l1.6-1.6c.4-.4.9-.5 1.4-.3l3.2 1.4c.5.2.8.7.8 1.2v3.2c0 .7-.6 1.3-1.3 1.3-9.2 0-16.7-7.5-16.7-16.7 0-.7.6-1.3 1.3-1.3h3.2z"
+      />
+    </svg>
+    <svg *ngSwitchCase="'email'" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 5h16c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2zm0 2 8 5 8-5H4zm16 10V9l-8 5-8-5v8h16z"
+      />
+    </svg>
+    <svg *ngSwitchCase="'whatsapp'" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 2a9.9 9.9 0 0 0-8.6 14.7L2 22l5.5-1.4A10 10 0 1 0 12 2zm0 1.9a8.1 8.1 0 0 1 0 16.2c-1.3 0-2.5-.3-3.6-.8l-.3-.1-3.2.8.9-3.1-.2-.3a8.1 8.1 0 0 1 6.4-12.9zm4.7 9.5c-.3-.2-1.6-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7 0-1-.5-1.9-1.2-2.6-2.2-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-.9-2.2c-.2-.4-.4-.4-.7-.4h-.6c-.2 0-.5.1-.7.3-.7.7-1.1 1.6-1.1 2.6 0 .2 0 .5.1.7.5 1.7 1.6 3.3 3.1 4.5 1.5 1.2 3.4 2 4.8 2 .8 0 1.6-.2 2.3-.6.7-.4 1.1-1.1 1.2-1.9.1-.3.1-.6 0-.7-.1-.1-.3-.2-.6-.3z"
+      />
+    </svg>
+    <svg *ngSwitchCase="'location'" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5z"
+      />
+    </svg>
+    <svg *ngSwitchDefault viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+  </div>
+  <div class="contact-card__body">
+    <p class="contact-card__title">{{ title }}</p>
+    <a *ngIf="link; else plainValue" [href]="link">{{ value }}</a>
+    <ng-template #plainValue>
+      <p>{{ value }}</p>
+    </ng-template>
+  </div>
+</div>

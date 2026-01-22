@@ -1,0 +1,10 @@
+<button
+  *ngIf="isVisible()"
+  class="back-to-top"
+  type="button"
+  aria-label="Torna all'inizio della pagina"
+  (click)="scrollToTop()"
+  @fadeIn
+>
+  ↑
+</button>

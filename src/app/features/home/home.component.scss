@@ -1,0 +1,137 @@
+.hero {
+  padding: 4.5rem 0 3rem;
+  background: linear-gradient(120deg, #f5f7fa 0%, #eef2f7 100%);
+
+  &__content {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  &__text h1 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  &__subtitle {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  &__eyebrow {
+    color: var(--color-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__image img {
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+
+  &__image img {
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.services-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.service-card h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+}
+
+.service-card__link {
+  display: inline-flex;
+  margin-top: 1rem;
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.why-list {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.method {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+
+  &__steps {
+    padding-left: 1.2rem;
+    line-height: 1.7;
+    color: var(--color-text);
+  }
+
+  &__card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.testimonials {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+  blockquote {
+    margin: 0;
+    font-style: italic;
+  }
+
+  cite {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    font-style: normal;
+  }
+}
+
+.contact-teaser {
+  display: grid;
+  gap: 2rem;
+
+  &__cards {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .hero__content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .method {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

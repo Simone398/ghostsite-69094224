@@ -1,0 +1,34 @@
+<section class="page-hero">
+  <div class="container">
+    <p class="page-hero__eyebrow">Domande frequenti</p>
+    <h1>FAQ su separazione, divorzio e affidamento</h1>
+    <p class="page-hero__subtitle">
+      Risposte rapide alle domande più comuni, per aiutarti a capire cosa aspettarti e come
+      procedere.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      title="Le domande più frequenti"
+      subtitle="Se non trovi la risposta, contattaci per un confronto riservato."
+    ></app-section-header>
+
+    <div class="faq-category" *ngFor="let category of categories">
+      <h2>{{ category.title }}</h2>
+      <app-accordion [items]="category.items"></app-accordion>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container cta">
+    <div>
+      <h2>Non hai trovato la risposta che cercavi?</h2>
+      <p>Scrivici e riceverai un riscontro rapido e riservato.</p>
+    </div>
+    <a class="btn btn--primary" routerLink="/contatti">Contattaci</a>
+  </div>
+</section>

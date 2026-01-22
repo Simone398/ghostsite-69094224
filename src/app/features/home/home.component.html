@@ -1,0 +1,142 @@
+<section class="hero">
+  <div class="container hero__content">
+    <div class="hero__text">
+      <p class="hero__eyebrow">Diritto di famiglia in tutta Italia</p>
+      <h1>Avvocato specializzato in separazioni, divorzi e tutela dei figli</h1>
+      <p class="hero__subtitle">
+        Un supporto legale chiaro e umano per affrontare separazioni, divorzio, affidamento dei
+        figli e accordi economici. Consulenze in presenza e online.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" [href]="siteInfo.phoneLink">Chiama ora</a>
+        <a class="btn btn--secondary" [href]="'mailto:' + siteInfo.email">Scrivi un’email</a>
+        <a class="btn btn--ghost" [href]="siteInfo.whatsappLink">Contatto WhatsApp</a>
+        <a class="btn btn--ghost" routerLink="/contatti">Richiedi un contatto</a>
+      </div>
+    </div>
+    <div class="hero__image">
+      <img
+        src="/images/lawyer-placeholder.svg"
+        alt="Avvocato di diritto di famiglia in colloquio con un cliente"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container intro">
+    <div class="intro__image">
+      <img src="/images/studio-placeholder.svg" alt="Studio legale accogliente" loading="lazy" />
+    </div>
+    <div class="intro__text">
+      <app-section-header
+        title="Un punto di riferimento per le famiglie"
+        subtitle="Lo Studio Legale Avv. Laura Bianchi segue esclusivamente il diritto di famiglia,
+          offrendo ascolto, riservatezza e strategie personalizzate."
+      ></app-section-header>
+      <p>
+        Con oltre 15 anni di esperienza in separazioni e divorzi, lo studio accompagna le persone in
+        ogni fase, con un linguaggio semplice e obiettivi concreti: proteggere i diritti e costruire
+        accordi sostenibili.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-header
+      title="Aree di intervento principali"
+      subtitle="Soluzioni legali chiare per le esigenze più delicate della vita familiare."
+      align="center"
+    ></app-section-header>
+    <div class="grid services-grid">
+      <article class="card service-card" *ngFor="let service of services">
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <a routerLink="/aree-di-intervento" class="service-card__link"> Approfondisci → </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      title="Perché scegliere lo studio"
+      subtitle="Professionalità, empatia e chiarezza per guidarti con serenità."
+    ></app-section-header>
+    <ul class="why-list">
+      <li *ngFor="let item of whyChoose">✓ {{ item }}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container method">
+    <div>
+      <app-section-header
+        title="Un metodo che mette al centro la persona"
+        subtitle="Ogni percorso è seguito con attenzione e aggiornamenti costanti."
+      ></app-section-header>
+      <ol class="method__steps">
+        <li *ngFor="let step of methodSteps">{{ step }}</li>
+      </ol>
+      <a class="btn btn--primary" routerLink="/come-lavoro">Scopri come lavoro</a>
+    </div>
+    <div class="method__card">
+      <h3>Iscrizioni e riconoscimenti</h3>
+      <p>Ordine degli Avvocati di Milano (placeholder).</p>
+      <p>Associazione Italiana Avvocati per la Famiglia (placeholder).</p>
+      <p>Formazione continua in mediazione familiare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-header
+      title="La fiducia di chi si è già affidato allo studio"
+      subtitle="Testimonianze raccolte dai clienti (placeholder da aggiornare)."
+    ></app-section-header>
+    <div class="grid testimonials">
+      <blockquote class="card" *ngFor="let testimonial of testimonials">
+        <p>{{ testimonial.quote }}</p>
+        <cite>{{ testimonial.author }}</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted" id="contatto">
+  <div class="container contact-teaser">
+    <div>
+      <app-section-header
+        title="Parliamo della tua situazione"
+        subtitle="Risposta rapida, riservata e senza giudizi. Scegli il canale che preferisci."
+      ></app-section-header>
+      <a class="btn btn--primary" routerLink="/contatti">Vai ai contatti</a>
+    </div>
+    <div class="grid contact-teaser__cards">
+      <app-contact-card
+        title="Telefono"
+        [value]="siteInfo.phoneDisplay"
+        [link]="siteInfo.phoneLink"
+        icon="phone"
+      ></app-contact-card>
+      <app-contact-card
+        title="Email"
+        [value]="siteInfo.email"
+        [link]="'mailto:' + siteInfo.email"
+        icon="email"
+      ></app-contact-card>
+      <app-contact-card
+        title="WhatsApp"
+        [value]="siteInfo.phoneDisplay"
+        [link]="siteInfo.whatsappLink"
+        icon="whatsapp"
+      ></app-contact-card>
+    </div>
+  </div>
+</section>

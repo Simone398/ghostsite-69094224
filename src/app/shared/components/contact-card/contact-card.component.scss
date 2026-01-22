@@ -1,0 +1,44 @@
+.contact-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+
+  &__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: rgba(31, 78, 121, 0.1);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    color: var(--color-primary);
+
+    svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      fill: currentColor;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  a,
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+  }
+}
