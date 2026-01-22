@@ -35,8 +35,11 @@ export class App {
   }
 
   prepareRoute(outlet: RouterOutlet): string | null {
+    if (!outlet?.isActivated) {
+      return null;
+    }
     return (
-      outlet?.activatedRouteData?.['animation'] ?? outlet?.activatedRoute?.routeConfig?.path ?? null
+      outlet.activatedRouteData?.['animation'] ?? outlet.activatedRoute?.routeConfig?.path ?? null
     );
   }
 }
