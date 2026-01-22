@@ -7,7 +7,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { ContactService } from '../../core/services/contact.service';
 import { ContactFormPayload } from '../../core/models/contact-form.model';
 import { SITE_INFO } from '../../core/data/site-info';
@@ -40,7 +39,6 @@ const optionalPattern = (pattern: RegExp) => {
   imports: [
     NgIf,
     NgFor,
-    RouterLink,
     ReactiveFormsModule,
     ContactCardComponent,
     LoadingSpinnerComponent,
@@ -66,7 +64,7 @@ export class ContattiComponent {
     'Altro',
   ];
 
-  protected readonly form: ContactFormGroup = new FormGroup({
+  readonly form: ContactFormGroup = new FormGroup({
     fullName: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.minLength(3)],

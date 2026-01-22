@@ -1,4 +1,4 @@
-import { NgClass, NgFor, NgIf } from '@angular/common';
+import { NgFor } from '@angular/common';
 import { Component, HostListener, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -13,7 +13,7 @@ interface NavItem {
 @Component({
   selector: 'app-site-header',
   standalone: true,
-  imports: [NgFor, NgIf, NgClass, RouterLink, RouterLinkActive],
+  imports: [NgFor, RouterLink, RouterLinkActive],
   templateUrl: './site-header.component.html',
   styleUrl: './site-header.component.scss',
   animations: [slideInOut],

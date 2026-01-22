@@ -20,7 +20,7 @@ describe('ContattiComponent', () => {
   it('should have invalid form by default', () => {
     const fixture = TestBed.createComponent(ContattiComponent);
     const component = fixture.componentInstance;
-    expect(component.form.invalid).toBeTrue();
+    expect(component.form.invalid).toBe(true);
   });
 
   it('should submit valid form and set success state', () => {

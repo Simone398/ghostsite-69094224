@@ -11,11 +11,7 @@ export class MotionService {
       const update = (event: MediaQueryListEvent) => {
         this.prefersReducedMotion.set(event.matches);
       };
-      if ('addEventListener' in mediaQuery) {
-        mediaQuery.addEventListener('change', update);
-      } else {
-        mediaQuery.addListener(update);
-      }
+      mediaQuery.addEventListener('change', update);
     }
   }
 
